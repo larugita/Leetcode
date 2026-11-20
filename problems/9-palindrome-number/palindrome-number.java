@@ -1,21 +1,22 @@
 class Solution {
     public boolean isPalindrome(int x) {
-        if (x < 0) {
-            return false; // Negative numbers are not palindromes
-        }
-        
+
+        if(x < 0) return false;
+
         String num = Integer.toString(x);
-        int j = 0;
-        int i = num.length() - 1;
-        
-        while (j < i) {
-            if (num.charAt(j) != num.charAt(i)) {
+
+        int i = 0;
+        int j = num.length() - 1;
+
+        while(i < j){
+            if(num.charAt(i) != num.charAt(j)){
                 return false;
             }
-            j++;
-            i--;
+            i++;
+            j--;
         }
-        
+
         return true;
+        
     }
 }
