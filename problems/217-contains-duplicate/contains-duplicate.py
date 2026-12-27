@@ -1,9 +1,16 @@
-class Solution:
-    def containsDuplicate(self, nums: list[int]) -> bool:
-    # Your implementation
-        seen = {}
+class Solution(object):
+    def containsDuplicate(self, nums):
+        """
+        :type nums: List[int]
+        :rtype: bool
+        """
+        res = {}
         for num in nums:
-            if num in seen:
+            if num not in res:
+                res[num] = 1
+            else:
+                res[num] += 1
+        for num, count in res.items():
+            if count > 1:
                 return True
-            seen[num] = 1
         return False
