@@ -1,10 +1,13 @@
 class Solution:
     def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
-        hashmap = {}
+        res = {}
         for word in strs:
-            sorted_word = "".join(sorted(word))
-            if sorted_word not in hashmap:
-                hashmap[sorted_word] = [word]
+            count = [0]*26
+            for char in word:
+                count[ord(char) - ord("a")] += 1
+            count = tuple(count)
+            if count not in res:
+                res[count] = [word]
             else:
-                hashmap[sorted_word].append(word)
-        return list(hashmap.values())
+                res[count].append(word)
+        return list(res.values())
